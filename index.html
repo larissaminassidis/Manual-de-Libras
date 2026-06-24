@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Libras | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🧏🏽‍♂️ Manual Libras</div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="alfabeto.html">Alfabeto e Números</a></li>
+                <li><a href="dicionario.html">Dicionário de Sinais</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="fade-in">
+        <section class="hero">
+            <h1>Aprenda Libras do Absoluto Zero</h1>
+            <p>Um portal totalmente visual e interativo desenvolvido para a comunicação, estudo e inclusão da comunidade surda e muda.</p>
+        </section>
+
+        <section class="features-grid">
+            <div class="feature-card">
+                <h2>🔤 Alfabeto Manual (Datilologia)</h2>
+                <p>Aprenda a soletrar nomes, siglas e palavras letra por letra com o alfabeto completo de A a Z e os números de 0 a 9.</p>
+                <a href="alfabeto.html" class="btn-link">Estudar Alfabeto →</a>
+            </div>
+            <div class="feature-card">
+                <h2>📖 Grande Dicionário de Sinais</h2>
+                <p>Explore dezenas de expressões, verbos, saudações e termos do cotidiano com descrições detalhadas de movimentos de mãos e expressões faciais.</p>
+                <a href="dicionario.html" class="btn-link">Explorar Palavras →</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Plugin VLibras Incorporado (Avatar que traduz textos do site em tempo real) -->
+    <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+    <script src="https://vlibras.gov.br"></script><script>new window.VLibras.Widget('https://vlibras.gov.br');</script>
+</body>
+</html>

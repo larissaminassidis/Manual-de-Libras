@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Libras | Dicionário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🧏🏽‍♂️ Manual Libras</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="alfabeto.html">Alfabeto e Números</a></li>
+                <li><a href="dicionario.html" class="active">Dicionário de Sinais</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="fade-in container">
+        <section class="hero">
+            <h1>Dicionário Prático de Sinais</h1>
+            <p class="subtitulo">Explore termos comuns do cotidiano divididos por categorias e encontre respostas rapidamente.</p>
+        </section>
+
+        <div class="busca-wrapper">
+            <span>🔍</span>
+            <input type="text" id="input-busca" class="input-busca" placeholder="Digite uma palavra para buscar o sinal (ex: Obrigado, Família, Estudar)..." oninput="filtrarSinais()">
+        </div>
+
+        <div class="filtros-container">
+            <button class="btn-filter active" id="btn-cat-todos" onclick="filtrarCategoria('todos')">Todos</button>
+            <button class="btn-filter" id="btn-cat-saudações" onclick="filtrarCategoria('saudações')">Saudações</button>
+            <button class="btn-filter" id="btn-cat-família" onclick="filtrarCategoria('família')">Família</button>
+            <button class="btn-filter" id="btn-cat-verbos" onclick="filtrarCategoria('verbos')">Verbos</button>
+            <button class="btn-filter" id="btn-cat-tempo" onclick="filtrarCategoria('tempo')">Tempo</button>
+            <button class="btn-filter" id="btn-cat-lugares" onclick="filtrarCategoria('lugares')">Lugares</button>
+            <button class="btn-filter" id="btn-cat-sentimentos" onclick="filtrarCategoria('sentimentos')">Sentimentos</button>
+            <button class="btn-filter" id="btn-cat-natureza" onclick="filtrarCategoria('natureza')">Natureza</button>
+            <button class="btn-filter" id="btn-cat-alimentos" onclick="filtrarCategoria('alimentos')">Alimentos</button>
+        </div>
+
+        <div id="container-dicionario" class="grid-dicionario"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

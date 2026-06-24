@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Libras | Alfabeto e Números</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🧏🏽‍♂️ Manual Libras</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="alfabeto.html" class="active">Alfabeto e Números</a></li>
+                <li><a href="dicionario.html">Dicionário de Sinais</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="fade-in container">
+        <section class="hero">
+            <h1>Alfabeto Manual e Números</h1>
+            <p class="subtitulo">Aprenda a fazer a datilologia (soletrar letras) e a numeração em Língua Brasileira de Sinais.</p>
+        </section>
+
+        <h2 class="secao-titulo">Alfabeto Manual (A a Z)</h2>
+        <div id="container-alfabeto" class="grid-cards-desc"></div>
+
+        <h2 class="secao-titulo">Números (0 a 9)</h2>
+        <div id="container-numeros" class="grid-cards-desc"></div>
+    </main>
+
+    <script>
+        const DESCRICAO_ALFABETO = {
+            "A": "Mão fechada, com os quatro dedos dobrados para baixo e o polegar posicionado na lateral externa do dedo indicador.",
+            "B": "Mão aberta com os quatro dedos estendidos juntos para cima, e o polegar dobrado sobre a palma.",
+            "C": "Mão aberta e curvada em formato de concha ou arco, imitando a letra 'C'.",
+            "D": "Dedo indicador estendido verticalmente para cima, enquanto os outros três dedos se unem ao polegar formando um círculo.",
+            "E": "Mão fechada com os quatro dedos dobrados para dentro de forma que as pontas toquem levemente o polegar recolhido na base.",
+            "F": "Dedos indicador e polegar estendidos e unidos pelas pontas na vertical. O polegar fica do lado de FORA do indicador.",
+            "G": "Dedo indicador estendido para cima e o polegar estendido para o lado, formando um ângulo reto.",
+            "H": "Dedos indicador e médio estendidos para cima e separados (em V), com o polegar entre eles. A mão faz um movimento de rotação horizontal.",
+            "I": "Apenas o dedo mínimo estendido verticalmente para cima, com todos os outros dedos fechados na palma.",
+            "J": "Apenas o dedo mínimo estendido verticalmente para cima (letra I) realizando um movimento no ar desenhando a curva do 'J'.",
+            "K": "Mesma posição da letra H (indicador e médio em V com polegar no meio), mas o movimento é um breve pulso para CIMA.",
+            "L": "Dedo indicador estendido verticalmente para cima e polegar estendido horizontalmente para o lado, formando um 'L'.",
+            "M": "Dedos indicador, médio e anelar estendidos juntos apontando para baixo, com o polegar e o mínimo recolhidos.",
+            "N": "Dedos indicador e médio estendidos juntos apontando para baixo, com os outros três dedos recolhidos.",
+            "O": "Todos os dedos curvados unidos pelas pontas, formando um círculo fechado igual à letra 'O'.",
+            "P": "Mesma posição da letra H e K (indicador e médio em V com polegar no meio), porém a mão fica deitada horizontalmente para a frente.",
+            "Q": "Mesma configuração da letra G (indicador e polegar estendidos), mas com a mão virada apontando os dedos diretamente para BAIXO.",
+            "R": "Dedos indicador e médio estendidos para cima e cruzados um sobre o outro (como um sinal de torcida).",
+            "S": "Mão totalmente fechada em punho, com os quatro dedos apertados e o polegar cruzado horizontalmente por cima deles.",
+            "T": "Muito parecido com a letra F, mas os dedos indicador e polegar se cruzam de forma que o polegar fique do lado de DENTRO (atrás) do indicador.",
+            "U": "Dedos indicador e médio estendidos verticalmente para cima e bem unidos/colados um ao outro.",
+            "V": "Dedos indicador e médio estendidos verticalmente para cima e abertos separados (formando o sinal de V).",
+            "W": "Dedos indicador, médio e anelar estendidos verticalmente para cima e separados (formando três linhas verticais).",
+            "X": "Mão em formato de gancho (dedo indicador dobrado em formato de C) realizando um movimento de puxada para trás.",
+            "Y": "Dedos polegar e mínimo estendidos para os lados na horizontal, enquanto os três dedos centrais ficam fechados na palma.",
+            "Z": "Dedo indicador estendido para a frente desenha no ar a trajetória da letra 'Z' (movimento de zigue-zague)."
+        };
+
+        const DESCRICAO_NUMEROS = {
+            "0": "Todos os dedos curvados unidos pelas pontas formando um círculo oval (idêntico à configuração da letra O).",
+            "1": "Apenas o dedo indicador estendido verticalmente para cima, com os outros dedos fechados no punho.",
+            "2": "Dedos indicador e médio estendidos verticalmente para cima e separados (configuração idêntica à letra V).",
+            "3": "Dedos polegar, indicador e médio estendidos e separados, com o anelar e o mínimo fechados na palma.",
+            "4": "Quatro dedos (indicador ao mínimo) estendidos verticalmente para cima e separados, com o polegar recolhido na palma.",
+            "5": "Dedos indicador e médio dobrados para a frente em formato de ganchos, enquanto os outros dedos ficam recolhidos.",
+            "6": "Dedos fechados na palma, com o polegar estendido curvando-se para tocar a ponta do indicador (bola do seis embaixo).",
+            "7": "Dedo polegar e indicador estendidos formando um ângulo reto inclinado para baixo, com os outros três dedos recolhidos.",
+            "8": "Mão fechada com os dedos cruzados de forma ovalada pressionando as pontas, idêntico ao S.",
+            "9": "Inverso do número 6: o polegar se curva na parte superior para tocar os dedos fechados, formando a curva do nove no topo."
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const containerAlfabeto = document.getElementById('container-alfabeto');
+            const containerNumeros = document.getElementById('container-numeros');
+
+            if (containerAlfabeto) {
+                Object.keys(DESCRICAO_ALFABETO).forEach(letra => {
+                    const card = document.createElement('div');
+                    card.className = 'card-letra-completo';
+                    card.innerHTML = `
+                        <div class="card-topo">
+                            <span class="letra-identificador">${letra}</span>
+                            <span class="emoji-mao">🖐️</span>
+                        </div>
+                        <div class="card-corpo">
+                            <strong>Como posicionar:</strong>
+                            <p>${DESCRICAO_ALFABETO[letra]}</p>
+                        </div>
+                    `;
+                    containerAlfabeto.appendChild(card);
+                });
+            }
+
+            if (containerNumeros) {
+                Object.keys(DESCRICAO_NUMEROS).forEach(num => {
+                    const card = document.createElement('div');
+                    card.className = 'card-letra-completo';
+                    card.innerHTML = `
+                        <div class="card-topo">
+                            <span class="letra-identificador num-color">${num}</span>
+                            <span class="emoji-mao">✊</span>
+                        </div>
+                        <div class="card-corpo">
+                            <strong>Como posicionar:</strong>
+                            <p>${DESCRICAO_NUMEROS[num]}</p>
+                        </div>
+                    `;
+                    containerNumeros.appendChild(card);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
